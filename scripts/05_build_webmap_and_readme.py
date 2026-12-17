@@ -62,7 +62,6 @@ m = folium.Map(
     prefer_canvas=True,
 )
 
-folium.TileLayer("CartoDB positron", name="Karte (Hell)", control=True).add_to(m)
 folium.TileLayer("OpenStreetMap", name="OpenStreetMap", control=True).add_to(m)
 folium.WmsTileLayer(
     url="https://opendata.lgln.niedersachsen.de/doorman/noauth/dop_wms",
@@ -186,7 +185,7 @@ Ein häufiges Problem bei Datenprojekten ist blindes Vertrauen in automatische A
 
 ### Schritt 1: Die Grunddaten sauber aufsetzen
 - **Frage:** Welche Gebäude sind relevant, und wie verarbeitet man hunderttausende Objekte schnell?
-- **Vorgehen:** Alle Daten wurden automatisiert per Python in eine räumliche Datenbank (PostgreSQL/PostGIS) geladen. Durch räumliche Indizes (GIST) ließen sich Abfragen etwa **22-mal schneller** ausführen als ohne Index.
+- **Vorgehen:** Alle Daten wurden automatisiert per Python in eine räumliche Datenbank (PostgreSQL/PostGIS) geladen. Räumliche Indizes (GIST) wurden auf den Geometriespalten angelegt und in `sql/04_benchmark.sql` gegen Abfragen ohne Index getestet.
 - **Berechnungsannahmen:** Pro Großdach (>= 500 m²) werden konservativ 65 % als nutzbare Fläche angesetzt (Abzug für Ränder, Lichtkuppeln und Wartungswege), 0,20 kWp Leistung pro Quadratmeter und 900 kWh Jahresertrag pro kWp.
 
 ### Schritt 2: Das erste Problem (unsichtbare Bestandsanlagen)
